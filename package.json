@@ -1,0 +1,9 @@
+{
+  "name": "christmas-wish-maker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "MOCK_PAYMENTS=1 node dev/server.js" },
+  "dependencies": { "@bachs/sdk": "latest" },
+  "engines": { "node": ">=22" }
+}

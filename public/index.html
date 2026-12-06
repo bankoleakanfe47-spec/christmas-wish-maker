@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Christmas Wish Maker</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Caveat:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--sky1:#070b1f;--sky2:#14245a;--acc:#f3c969;--ink:#fff}
+body[data-th=ember]{--sky1:#150408;--sky2:#6e1117;--acc:#ffd28a}
+body[data-th=naija]{--sky1:#04190b;--sky2:#6e1215;--acc:#ffd24d}
+body[data-th=forest]{--sky1:#03110a;--sky2:#0d4027;--acc:#f6e08a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--sky1),var(--sky2)) fixed;overflow-x:hidden}
+h1,h2{font-family:'Playfair Display',Georgia,'Times New Roman',serif;margin:0}
+button{font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-th="ember">
+
+<style>
+.stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+.stars i{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;animation:tw 3s infinite ease-in-out}
+@keyframes tw{0%,100%{opacity:.12}50%{opacity:.9}}
+.glow{position:fixed;left:50%;top:-25%;width:150vw;height:80vh;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,196,90,.26),transparent);z-index:0;pointer-events:none}
+.bokeh{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bokeh i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,214,120,.5),rgba(255,214,120,0) 70%);animation:bk 7s infinite ease-in-out}
+@keyframes bk{0%,100%{opacity:.12;transform:translateY(0)}50%{opacity:.6;transform:translateY(-22px)}}
+.lights{position:fixed;top:0;left:0;right:0;height:56px;z-index:1;pointer-events:none;display:flex;justify-content:space-around;padding:0 4px}
+.lights:before{content:"";position:absolute;top:7px;left:-2%;right:-2%;height:20px;border-bottom:2px solid rgba(255,255,255,.2);border-radius:50%}
+.lights span{width:9px;height:14px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;margin-top:14px;animation:blink 2.4s infinite ease-in-out}
+.lights span:nth-child(odd){margin-top:22px}
+@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+.playing .lights{display:none}
+
+/* maker */
+#maker{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:30px 18px 60px}
+.hero{text-align:center;padding:14px 0 22px}
+.tag{display:inline-block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+.hero h1{font-size:clamp(32px,8vw,46px);line-height:1.1}
+.hero p{opacity:.85;margin:12px auto 0;max-width:440px}
+.glass{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:20px;padding:20px}
+.glass label{display:block;font-size:13px;font-weight:600;margin:18px 0 6px;color:#f0e8d8}
+.glass label:first-child{margin-top:0}
+.glass input[type=text],.glass textarea{width:100%;padding:12px 13px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.28);color:#fff;font:inherit}
+::placeholder{color:rgba(255,255,255,.42)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.pill{padding:8px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-size:13px}
+.pill[aria-pressed=true]{background:var(--acc);color:#2a1a05;border-color:var(--acc);font-weight:600}
+.sw{width:40px;height:40px;border-radius:50%;border:3px solid transparent;padding:0}
+.sw[aria-pressed=true]{border-color:#fff}
+.file{display:block;padding:14px;border:1.5px dashed rgba(255,255,255,.35);border-radius:12px;text-align:center;font-size:13px;cursor:pointer}
+.cta{width:100%;margin-top:20px;padding:16px;border:0;border-radius:14px;background:var(--acc);color:#2a1a05;font-weight:700;font-size:16px;box-shadow:0 8px 30px rgba(243,201,105,.3)}
+.cta.demo{max-width:340px;margin:20px auto 0;display:block;animation:glowbtn 2.4s infinite}
+@keyframes glowbtn{50%{box-shadow:0 8px 44px rgba(243,201,105,.65)}}
+.cta.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);box-shadow:none;margin-top:10px}
+.sm{font-size:12px;opacity:.7}
+.glass label.lr{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sgb{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:99px;padding:4px 11px;font-size:12px;font-weight:500;white-space:nowrap}
+.pf{display:flex;align-items:baseline;gap:8px;font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-style:italic;color:var(--acc);font-size:17px;margin:20px 0 6px}
+#pay{display:none;margin-top:18px;padding:16px}
+#pay.on{display:block}
+#pay code{background:rgba(0,0,0,.35);padding:2px 7px;border-radius:6px}
+#pay a{display:block;text-align:center;text-decoration:none;margin-top:14px;padding:14px;border-radius:12px;background:#25c26a;color:#04210f;font-weight:700}
+
+/* story */
+#story{position:fixed;inset:0;z-index:5;display:none;touch-action:manipulation}
+#story.on{display:block}
+.playing #maker{visibility:hidden}
+#tree{position:absolute;inset:0;width:100%;height:100%}
+#tx{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 5vh);padding:0 22px;text-align:center;pointer-events:none;z-index:3}
+#tx>*{pointer-events:auto}
+#tx .eb{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--acc);margin-bottom:10px;min-height:16px}
+#tx .mn{font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;font-style:normal;font-weight:600;letter-spacing:-.01em;font-size:clamp(21px,5.2vw,32px);line-height:1.3;max-width:640px;margin:0 auto;text-shadow:0 2px 24px rgba(0,0,0,.7)}
+#tx .sg{font-family:'Caveat','Segoe Print','Bradley Hand',cursive;font-size:28px;color:var(--acc);margin-top:8px}
+.fade{opacity:0;transform:translateY(8px);transition:opacity 1s,transform 1s}
+.fade.in{opacity:1;transform:none}
+.x{position:absolute;top:14px;right:14px;z-index:9;background:rgba(0,0,0,.35);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:8px 14px;font-size:13px}
+.mus{right:auto;left:14px}
+.go{margin-top:20px;padding:14px 34px;border-radius:99px;border:0;background:var(--acc);color:#2a1a05;font-weight:700;font-size:16px;box-shadow:0 0 40px rgba(243,201,105,.45);animation:glowbtn 2s infinite}
+.ctrls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.ctrls button{padding:10px 18px;border-radius:99px;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.3);color:#fff;font-size:14px}
+#tree{transition:opacity 1.6s}#tree.dim{opacity:.62}
+#book{position:absolute;left:50%;top:50%;width:min(90vw,440px);transform:translate(-50%,-46%) scale(.94);opacity:0;pointer-events:none;transition:all 1.3s cubic-bezier(.2,.9,.3,1);z-index:6}
+#book.on{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
+.frame{position:relative;padding:16px;border-radius:12px;background:linear-gradient(135deg,#9c1218,#d92e2e 48%,#86100f);box-shadow:0 34px 80px rgba(0,0,0,.65),0 0 0 2px #e8c460,0 0 60px rgba(255,190,90,.25)}
+.frame:before{content:"";position:absolute;inset:6px;border:1.5px dashed rgba(255,226,150,.85);border-radius:8px;pointer-events:none}
+.frame:after{content:"";position:absolute;inset:0;border-radius:12px;background:repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 6px,transparent 6px 12px);pointer-events:none}
+.paper{position:relative;background:#fffaf0;background-image:radial-gradient(circle at 20% 10%,rgba(214,170,90,.12),transparent 55%),radial-gradient(circle at 90% 100%,rgba(179,32,31,.07),transparent 50%);color:#3a2a1a;border-radius:4px;padding:34px 24px 58px;max-height:60vh;min-height:min(50vh,440px);overflow-y:auto;box-shadow:inset 0 0 30px rgba(120,80,30,.14)}
+.paper .hd{font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-style:italic;text-align:center;color:#8e1414;font-size:15px;letter-spacing:.14em;text-transform:uppercase}
+.paper .rule{margin:14px auto 12px;width:110px;height:1px;background:linear-gradient(90deg,transparent,#c9962b,transparent);position:relative}
+.paper .rule:after{content:"✦";position:absolute;left:50%;top:-9px;transform:translateX(-50%);background:#fffaf0;color:#c9962b;padding:0 6px;font-size:12px}
+.paper .dr{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:clamp(24px,6.4vw,30px);color:#8e1414;line-height:1.2;text-align:center}
+.paper p{font-family:'Caveat','Segoe Print','Bradley Hand',cursive;font-size:clamp(19px,4.7vw,23px);line-height:1.3;margin:8px 0 6px;min-height:40px;white-space:pre-wrap;font-weight:500}
+.paper .sg2{font-family:'Caveat','Segoe Print','Bradley Hand',cursive;font-size:30px;color:#8e1414;text-align:right;margin-top:14px;opacity:0;transition:opacity 1s}
+.paper .sg2.in{opacity:1}
+.cursor:after{content:"|";animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.2}}
+.bow{position:absolute;left:50%;top:-30px;width:96px;height:64px;transform:translateX(-50%);z-index:3;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+.sidegift{position:absolute;right:-24px;bottom:-52px;width:84px;z-index:3;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5));transform:rotate(6deg)}
+.sidegift2{position:absolute;left:-20px;bottom:-40px;width:58px;z-index:3;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5));transform:rotate(-8deg)}
+#bctr{display:flex;gap:10px;justify-content:center;margin-top:70px;opacity:0;transition:opacity 1s}
+#bctr.in{opacity:1}
+#bctr button{padding:10px 18px;border-radius:99px;border:1px solid rgba(255,255,255,.45);background:rgba(0,0,0,.4);color:#fff;font-size:14px}
+#gate{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:22px;background:linear-gradient(180deg,var(--sky1),var(--sky2))}
+#gate.on{display:flex}
+.gbox{max-width:420px;width:100%;text-align:center}
+.gbox h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(28px,7vw,38px);margin:6px 0 10px}
+.gbox p{opacity:.85;line-height:1.5;margin:6px 0}
+.linkbox{margin:18px 0 8px;padding:13px 14px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25);word-break:break-all;font-size:14px;user-select:all}
+.gbtn{display:block;width:100%;margin-top:10px;padding:14px;border-radius:14px;border:0;font-weight:700;font-size:16px;text-decoration:none;color:#2a1a05;background:var(--acc)}
+.gbtn.g2{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+.gbtn.wa{background:#25c26a;color:#04210f}
+.spin{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:var(--acc);margin:0 auto 14px;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+body.viewer #maker,body.viewer .lights{display:none}
+.tapnote{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:12px;opacity:.45;z-index:3;pointer-events:none}
+</style>
+
+<div class="stars" id="stars"></div>
+<div class="glow"></div>
+<div class="bokeh" id="bokeh"></div>
+<div class="lights" id="lights"></div>
+
+<main id="maker">
+  <div class="hero">
+    <div class="tag">Christmas 2026</div>
+    <h1>Give them a Christmas<br>to remember.</h1>
+    <p>Create a little Christmas experience for someone you love. Let them unwrap a surprise, light the tree, and discover a heartfelt letter made just for them.</p>
+    <button class="cta demo" id="demo">▶ See an example (40 seconds)</button>
+  </div>
+
+  <section class="glass">
+    <label>Who are you thanking?</label>
+    <div class="row" id="who">
+      <button class="pill" aria-pressed="true" data-k="partner">My love</button>
+      <button class="pill" aria-pressed="false" data-k="mum">Mum</button>
+      <button class="pill" aria-pressed="false" data-k="dad">Dad</button>
+      <button class="pill" aria-pressed="false" data-k="sibling">Brother / Sister</button>
+      <button class="pill" aria-pressed="false" data-k="friend">Friend</button>
+      <button class="pill" aria-pressed="false" data-k="family">Family</button>
+    </div>
+    <label for="to">Their name</label>
+    <input type="text" id="to" maxlength="28" placeholder="e.g. Amara">
+    <label for="from">Your name</label>
+    <input type="text" id="from" maxlength="28" placeholder="e.g. Tunde">
+
+    <div class="pf">Tell them what they mean to you</div>
+    <label class="lr" for="l1"><span>Thank you for…</span><button type="button" class="sgb" data-i="0">✨ Suggest</button></label>
+    <input type="text" id="l1" maxlength="90" placeholder="staying up every night to pray for us">
+    <label class="lr" for="l2"><span>I'll never forget…</span><button type="button" class="sgb" data-i="1">✨ Suggest</button></label>
+    <input type="text" id="l2" maxlength="90" placeholder="the Christmas the whole street came for jollof">
+    <label class="lr" for="l3"><span>My wish for you is…</span><button type="button" class="sgb" data-i="2">✨ Suggest</button></label>
+    <input type="text" id="l3" maxlength="90" placeholder="a year that gives you back everything you gave us">
+    <label class="lr" for="wish"><span>Your Christmas wish</span><button type="button" class="sgb" data-i="3">✨ Write one for me</button></label>
+    <textarea id="wish" maxlength="420" style="min-height:130px;resize:vertical" placeholder="Write your wish for them here, or or tap Write one for me."></textarea>
+
+    <label>A photo to hang on the tree <span class="sm">(optional)</span></label>
+    <label class="file" for="photo" id="photoLbl">📷 Tap to add a photo</label>
+    <input type="file" id="photo" accept="image/*" hidden>
+    <label for="cap">Photo caption <span class="sm">(optional)</span></label>
+    <input type="text" id="cap" maxlength="50" placeholder="Christmas at home, 2015">
+
+    <label>Mood</label>
+    <div class="row" id="themes">
+      <button class="sw" aria-label="Ember" aria-pressed="true" data-t="ember" style="background:linear-gradient(135deg,#6e1117,#150408)"></button>
+      <button class="sw" aria-label="Naija Christmas" aria-pressed="false" data-t="naija" style="background:linear-gradient(135deg,#0b3a1a,#6e1215)"></button>
+      <button class="sw" aria-label="Forest" aria-pressed="false" data-t="forest" style="background:linear-gradient(135deg,#0d4027,#03110a)"></button>
+      <button class="sw" aria-label="Midnight" aria-pressed="false" data-t="night" style="background:linear-gradient(135deg,#14245a,#070b1f)"></button>
+    </div>
+
+    <button class="cta" id="play">▶ Preview my card</button>
+    <button class="cta ghost" id="get">Get this card – ₦1,000</button>
+
+    <p id="payMsg" class="sm" style="text-align:center;margin:12px 0 0;min-height:18px"></p>
+  </section>
+</main>
+
+<div id="gate"><div class="gbox" id="gbox"></div></div>
+<div id="story">
+  <button class="x" id="close">✕ Close</button>
+  <button class="x mus" id="mus">🔇 Music</button>
+  <canvas id="tree"></canvas>
+  <div id="tx"><div class="eb fade" id="eb"></div><div class="mn fade" id="mn"></div><div class="sg fade" id="sg"></div><div id="act"></div></div>
+  <div id="book"><div class="frame"><svg class="bow" viewBox="0 0 120 80"><defs><linearGradient id="bg" x1="0" x2="1"><stop offset="0" stop-color="#e8c460"/><stop offset=".5" stop-color="#fff0b8"/><stop offset="1" stop-color="#c9962b"/></linearGradient></defs><path d="M60 42 C30 -6 -6 14 14 40 C28 56 48 48 60 42 Z" fill="url(#bg)" stroke="#a87a1c" stroke-width="1.5"/><path d="M60 42 C90 -6 126 14 106 40 C92 56 72 48 60 42 Z" fill="url(#bg)" stroke="#a87a1c" stroke-width="1.5"/><path d="M54 48 L36 76 L50 70 L58 78 L62 52 Z" fill="#e8c460" stroke="#a87a1c" stroke-width="1.2"/><path d="M66 48 L84 76 L70 70 L62 78 L58 52 Z" fill="#d9a21b" stroke="#a87a1c" stroke-width="1.2"/><ellipse cx="60" cy="44" rx="10" ry="9" fill="#d9a21b" stroke="#a87a1c" stroke-width="1.5"/></svg><div class="paper"><div class="dr" id="bname"></div><div class="rule"></div><p id="wishTxt"></p><div class="sg2" id="bsig"></div></div><svg class="sidegift" viewBox="0 0 100 100"><defs><linearGradient id="gs" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".25"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient></defs><rect x="10" y="42" width="80" height="50" rx="3" fill="#1f6f45"/><rect x="10" y="42" width="80" height="50" rx="3" fill="url(#gs)"/><rect x="44" y="42" width="12" height="50" fill="#f0d98c"/><rect x="6" y="30" width="88" height="18" rx="3" fill="#25804f"/><rect x="44" y="30" width="12" height="18" fill="#f0d98c"/><path d="M50 30 C30 4 10 14 28 28 Z M50 30 C70 4 90 14 72 28 Z" fill="#f0d98c" stroke="#c9962b" stroke-width="1.5"/><circle cx="50" cy="30" r="5" fill="#d9a21b"/></svg><svg class="sidegift2" viewBox="0 0 100 100"><rect x="10" y="42" width="80" height="50" rx="3" fill="#b3201f"/><rect x="44" y="42" width="12" height="50" fill="#f0d98c"/><rect x="6" y="30" width="88" height="18" rx="3" fill="#c9281f"/><rect x="44" y="30" width="12" height="18" fill="#f0d98c"/><path d="M50 30 C30 4 10 14 28 28 Z M50 30 C70 4 90 14 72 28 Z" fill="#f0d98c" stroke="#c9962b" stroke-width="1.5"/><circle cx="50" cy="30" r="5" fill="#d9a21b"/></svg></div><div id="bctr"><button id="rp">↺ Watch again</button><button id="own">Make your own</button></div></div>
+  <div class="tapnote" id="tapnote">Tap anywhere to skip ahead</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+/* ---------- content ---------- */
+const SETS={
+ partner:[["choosing me on the days I was hard to choose","our first Christmas together, when we ate cold rice and laughed until midnight","more mornings like the best ones we have had","You walked into my year and made everything softer. Thank you for loving me on my loud days and my quiet ones. This Christmas I am not wishing for anything big. I just want more mornings with you, more laughter in the kitchen, and a lifetime of Decembers by your side. You are my favourite gift. I love you."],["loving me so patiently","the way you laugh when you think I am not looking","a lifetime of Christmases beside you","Every good thing this year had your fingerprints on it. You made ordinary days feel like holidays. If I could wrap one thing for you, it would be my whole heart, and it was always yours. Merry Christmas, my love. Here is to us, and to everything still ahead."]],
+ mum:[["staying up every night to pray for us","the Christmas the whole street came to our house for jollof","a year that gives you back everything you have given us","Thank you for every sacrifice you made without complaint. Everything good in me started in your hands. This Christmas I want you to rest, to laugh, and to be the one who is looked after. I love you more than words can hold."],["never once making us feel we were a burden","the smell of your kitchen on Christmas morning","rest, laughter and nothing to worry about","Wherever I go, a part of me is still in your kitchen. You taught me what love looks like when it works quietly. Merry Christmas, Mummy. Thank you for being home."]],
+ dad:[["working so hard we never noticed how tired you were","you carrying me on your shoulders at the carol night","good health and the peace you deserve","You never asked for thanks, so let me say it properly. Everything I am, I learned by watching you. This Christmas, I pray every drop of your labour comes back to you as joy. I am proud to be your child."],["teaching me by example, not by speeches","our quiet drives home on Christmas Eve","every prayer you have ever prayed answered","You showed me what strength looks like without ever raising your voice. Merry Christmas, Daddy. May this season be gentle with you."]],
+ sibling:[["being my first friend and my loudest defender","fighting over the last piece of chicken","a year of big wins and soft landings","Nobody knows me like you do, and nobody makes me laugh the way you do. Thank you for always picking my call. Merry Christmas. I am proud of you, always."],["always picking my call, even at midnight","our terrible Christmas dance routine","everything you are working toward coming true","Through every fight and every joke, you stayed. That is rare. Merry Christmas, and thank you for being mine."]],
+ friend:[["showing up when I did not even ask","that night we laughed until we cried","joy that finds you before you even look for it","Some people become family without anyone planning it. You are one of those people. Thank you for the laughs, the honesty, and the quiet company. Merry Christmas. You deserve every good thing."],["being family I got to choose","every silly voice note you sent this year","peace, money and plenty of good news","This year was better because you were in it. Merry Christmas, my friend. Thank you for being exactly who you are."]],
+ family:[["being the place I can always come home to","everyone squeezed into one room, fighting over the remote","health, peace and a table that is always full","However far we scatter, you are home to me. Thank you for the noise, the food and the love. Merry Christmas to every one of you. We are lucky to have us."],["holding each other up this year","Mama's food, Papa's jokes, everyone talking at once","many more Christmases just like this one","It has not been an easy year, and we still got through it together. That is the real gift. Merry Christmas, family."]]
+};
+let who='partner',si=0,photoURL='',photoImg=null;
+function fill(){const a=SETS[who];const s=a[si%a.length];si++;$('l1').value=s[0];$('l2').value=s[1];$('l3').value=s[2];$('wish').value=s[3]}
+document.querySelectorAll('#who .pill').forEach(b=>b.onclick=()=>{document.querySelectorAll('#who .pill').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');who=b.dataset.k;si=0;pick=[1,1,1,1];fill()});
+document.querySelectorAll('#themes .sw').forEach(b=>b.onclick=()=>{document.querySelectorAll('#themes .sw').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');document.body.dataset.th=b.dataset.t});
+let pick=[1,1,1,1];
+document.querySelectorAll('.sgb').forEach(b=>b.onclick=e=>{e.preventDefault();const i=+b.dataset.i,a=SETS[who];$(['l1','l2','l3','wish'][i]).value=a[pick[i]++%a.length][i]});
+function downscale(u,max=720){return new Promise(r=>{const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.8))};im.onerror=()=>r(u);im.src=u})}
+$('photo').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=async()=>{photoURL=await downscale(r.result);$('photoLbl').textContent='✅ Photo added – tap to change'};r.readAsDataURL(f)};
+
+/* ---------- page background ---------- */
+const st=$('stars');for(let i=0;i<70;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';st.appendChild(s)}
+(function(){const L=$('lights'),c=['#ff5a4d','#ffd24d','#5ad17a','#6ec6ff','#ff8ad8'],n=Math.max(10,Math.floor(innerWidth/38));for(let i=0;i<n;i++){const s=document.createElement('span');const k=c[i%5];s.style.background=k;s.style.boxShadow='0 0 12px '+k;s.style.animationDelay=(i%5)*.45+'s';L.appendChild(s)}
+const B=$('bokeh');for(let i=0;i<12;i++){const e=document.createElement('i'),z=30+Math.random()*90;e.style.cssText='width:'+z+'px;height:'+z+'px;left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;animation-delay:'+Math.random()*7+'s';B.appendChild(e)}})();
+
+/* ---------- sound ---------- */
+let ac=null,musicOn=false,mt=null;
+function actx(){try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}return ac}
+function tone(f,t0,d,v=.1,type='sine'){const a=actx();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;o.connect(g);g.connect(a.destination);const t=a.currentTime+t0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d+.05)}
+const SC=[784,880,988,1175,1319,1568,1760];
+function chime(n){tone(SC[n%7],0,1.2,.09,'triangle')}
+const NT={E4:329.6,G4:392,A4:440,B4:493.9,C5:523.3,D5:587.3};
+const TUNE=[['G4',1.5],['A4',.5],['G4',1],['E4',3],['G4',1.5],['A4',.5],['G4',1],['E4',3],['D5',2],['D5',1],['B4',3],['C5',2],['C5',1],['G4',3]];
+function tune(){if(!musicOn)return;let t=0;TUNE.forEach(([n,d])=>{tone(NT[n],t*.55,d*.55+.4,.06,'triangle');t+=d});mt=setTimeout(tune,(t*.55+2)*1000)}
+$('mus').onclick=e=>{e.stopPropagation();musicOn=!musicOn;$('mus').textContent=musicOn?'🔊 Music':'🔇 Music';clearTimeout(mt);if(musicOn){actx();tune()}};
+
+/* ---------- the tree (drawn with needles and branches) ---------- */
+const cv=$('tree'),cx=cv.getContext('2d');
+let W,H,dpr,th,cxm,ftop,fh,base,tc=null,LIGHTS=[],SPR={},TARGETS=[];
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const hw=f=>th*0.36*Math.pow(Math.max(f,0),0.9)+th*0.01;
+const posAt=(f,o)=>({x:cxm+o*hw(f),y:ftop+f*fh});
+function sprite(color,sz=64){const c=document.createElement('canvas');c.width=c.height=sz;const g=c.getContext('2d'),r=g.createRadialGradient(sz/2,sz/2,0,sz/2,sz/2,sz/2);r.addColorStop(0,'#fff');r.addColorStop(.18,color);r.addColorStop(.5,color+'88');r.addColorStop(1,color+'00');g.fillStyle=r;g.fillRect(0,0,sz,sz);return c}
+function bauble(g,x,y,r,col){
+  g.save();g.fillStyle='#d9b34a';g.fillRect(x-r*.18,y-r*1.18,r*.36,r*.3);
+  g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=1;g.beginPath();g.moveTo(x,y-r*1.18);g.lineTo(x,y-r*1.7);g.stroke();
+  const gr=g.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r*1.05);gr.addColorStop(0,'#fff');gr.addColorStop(.18,col);gr.addColorStop(1,shade(col,-.55));
+  g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill();
+  g.fillStyle='rgba(255,255,255,.65)';g.beginPath();g.ellipse(x-r*.35,y-r*.45,r*.22,r*.13,-.6,0,7);g.fill();g.restore()}
+function shade(hex,p){const n=parseInt(hex.slice(1),16);let r=n>>16,gg=n>>8&255,b=n&255;const f=p<0?0:255,t=Math.abs(p);r=Math.round((f-r)*t+r);gg=Math.round((f-gg)*t+gg);b=Math.round((f-b)*t+b);return'rgb('+r+','+gg+','+b+')'}
+function pass(g,R,dark,sc){
+  const T=11;
+  for(let j=0;j<T;j++){
+    const f=(j+.5)/T;const y0=ftop+f*fh*.98;
+    for(const side of[-1,1]){
+      const n=(dark?3:2)+Math.round(2+j*.95);
+      for(let k=0;k<n;k++){
+        const len=hw(Math.min(1,f+.07))*(.38+.72*R());
+        const sy=y0+(R()-.5)*fh/T*.9,ey=sy+len*(.2+.3*R())+fh/T*.2;
+        const sx=cxm+side*th*.008,ex=cxm+side*len,qx=(sx+ex)/2,qy=sy-len*.1*R();
+        const steps=Math.ceil(len/3);
+        for(let s=0;s<=steps;s++){
+          const t=s/steps,mt=1-t;
+          const px=mt*mt*sx+2*mt*t*qx+t*t*ex,py=mt*mt*sy+2*mt*t*qy+t*t*ey;
+          const dx=2*mt*(qx-sx)+2*t*(ex-qx),dy=2*mt*(qy-sy)+2*t*(ey-qy),ta=Math.atan2(dy,dx);
+          for(const sd of[-1,1]){
+            const a=ta+sd*(.55+R()*.9);
+            const L=(9+8*R())*sc*(1-.3*t)*(dark?1.1:1);
+            g.strokeStyle=dark?'hsl('+(148+R()*10)+','+(45+R()*12)+'%,'+(6+R()*7)+'%)':'hsl('+(128+R()*26)+','+(38+R()*22)+'%,'+(15+R()*17+(1-f)*3+t*-3)+'%)';
+            g.lineWidth=Math.max(1,1.5*sc);
+            g.beginPath();g.moveTo(px,py);g.lineTo(px+Math.cos(a)*L,py+Math.sin(a)*L);g.stroke();
+          }
+        }
+      }
+    }
+  }
+}
+function buildTree(){
+  dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+  cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  th=Math.min(H*.64,W*1.18);cxm=W/2;base=H-Math.max(40,H*.07);ftop=base-th;fh=th*.93;
+  const sc=Math.max(.8,th/640);
+  tc=document.createElement('canvas');tc.width=W*dpr;tc.height=H*dpr;const g=tc.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.lineCap='round';
+  const R=rng(7);
+  /* floor shadow */
+  let sh=g.createRadialGradient(cxm,base,0,cxm,base,th*.45);sh.addColorStop(0,'rgba(0,0,0,.55)');sh.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=sh;g.beginPath();g.ellipse(cxm,base,th*.45,th*.07,0,0,7);g.fill();
+  /* trunk */
+  let tg=g.createLinearGradient(cxm-th*.03,0,cxm+th*.03,0);tg.addColorStop(0,'#2a170c');tg.addColorStop(.5,'#6b4126');tg.addColorStop(1,'#2a170c');g.fillStyle=tg;g.fillRect(cxm-th*.028,ftop+fh*.9,th*.056,base-(ftop+fh*.9));
+  /* silhouette underlay */
+  g.beginPath();for(let i=0;i<=40;i++){const f=i/40;g.lineTo(cxm-hw(f)*.78,ftop+f*fh)}for(let i=40;i>=0;i--){const f=i/40;g.lineTo(cxm+hw(f)*.78,ftop+f*fh)}
+  let ug=g.createLinearGradient(0,ftop,0,ftop+fh);ug.addColorStop(0,'#0a2a18');ug.addColorStop(1,'#04140b');g.fillStyle=ug;g.fill();
+  pass(g,R,true,sc);pass(g,R,false,sc);
+  /* centre fill so no seam shows */
+  for(let i=0;i<5200;i++){
+    const f=.03+R()*.94,spread=hw(f)*.7,x=cxm+(R()*2-1)*spread,y=ftop+f*fh+(R()-.3)*fh*.04;
+    const a=Math.PI/2+(R()-.5)*2.4+(x<cxm?.5:-.5)*(-.4),L=(9+8*R())*sc;
+    const dist=Math.abs(x-cxm)/Math.max(spread,1);
+    g.strokeStyle='hsl('+(128+R()*26)+','+(38+R()*22)+'%,'+(13+R()*15+(1-dist)*3)+'%)';g.lineWidth=Math.max(1,1.5*sc);
+    g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*L*(x<cxm?-1:1)*.9,y+Math.sin(a)*L);g.stroke()}
+  pass(g,rng(99),false,sc*.9);
+  /* lit top highlight */
+  /* baubles */
+  const cols=['#c4161c','#d9a21b','#c4161c','#e8e2d0','#b3201f','#d9a21b','#2e6bd1'];
+  TARGETS=[posAt(.3,-.42),posAt(.62,.45),posAt(.78,-.34)];const PH=posAt(.5,.04);TARGETS.photo=PH;
+  const NB=[];let tries=0;
+  while(NB.length<15&&tries++<400){const f=.14+R()*.8,o=(R()*2-1)*.74,p=posAt(f,o);
+    if([...TARGETS,PH].some(q=>Math.hypot(q.x-p.x,q.y-p.y)<th*.11))continue;
+    if(NB.some(q=>Math.hypot(q.x-p.x,q.y-p.y)<th*.07))continue;NB.push({...p,r:th*(.014+R()*.008),c:cols[NB.length%cols.length]})}
+  NB.forEach(b=>bauble(g,b.x,b.y,b.r,b.c));
+  /* skirt and gifts */
+  let sk=g.createLinearGradient(0,base-th*.07,0,base+th*.02);sk.addColorStop(0,'#9c1419');sk.addColorStop(1,'#4d0709');g.fillStyle=sk;g.beginPath();g.ellipse(cxm,base-th*.02,th*.27,th*.055,0,0,7);g.fill();
+  g.strokeStyle='rgba(255,215,120,.5)';g.lineWidth=2;g.beginPath();g.ellipse(cxm,base-th*.02,th*.27,th*.055,0,0,Math.PI);g.stroke();
+  function gift(x,y,w,h,c,r){let gg=g.createLinearGradient(x,y,x+w,y);gg.addColorStop(0,shade(c,-.25));gg.addColorStop(.5,c);gg.addColorStop(1,shade(c,-.5));g.fillStyle=gg;g.fillRect(x,y,w,h);g.fillStyle=r;g.fillRect(x+w/2-w*.07,y,w*.14,h);g.fillRect(x,y+h*.3,w,h*.12);g.fillStyle=r;g.beginPath();g.ellipse(x+w/2-w*.12,y-h*.06,w*.14,h*.1,-.5,0,7);g.ellipse(x+w/2+w*.12,y-h*.06,w*.14,h*.1,.5,0,7);g.fill()}
+  gift(cxm-th*.34,base-th*.06,th*.12,th*.075,'#d9a21b','#a31419');
+  gift(cxm+th*.19,base-th*.075,th*.14,th*.095,'#b3201f','#e8c460');
+  gift(cxm+th*.07,base-th*.045,th*.09,th*.055,'#1f6f45','#f0e3b8');
+  gift(cxm-th*.2,base-th*.045,th*.085,th*.055,'#e8e2d0','#b3201f');
+  /* lights positions */
+  LIGHTS=[];const N=96,LR=rng(21),lc=['#ffe3a1','#ffd24d','#ffe3a1','#ff7a66','#ffe3a1','#8fd3ff','#ffd24d'];
+  for(let i=0;i<N;i++){const u=i/N,f=.07+u*.88;LIGHTS.push({x:cxm+Math.sin(u*34+.6)*hw(f)*.84+(LR()-.5)*6,y:ftop+f*fh+(LR()-.5)*8,u,c:lc[i%lc.length],ph:LR()*6})}
+  ['#ffe3a1','#ffd24d','#ff7a66','#8fd3ff','#ffffff'].forEach(c=>SPR[c]=sprite(c));
+  SPR.gold=sprite('#ffd24d',128);SPR.warm=sprite('#ffb347',256);
+}
+function drawStar(g,x,y,R,alpha){g.save();g.globalAlpha=alpha;g.translate(x,y);g.globalCompositeOperation='lighter';g.drawImage(SPR.gold,-R*3,-R*3,R*6,R*6);g.globalCompositeOperation='source-over';g.fillStyle='#ffd966';g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?R*.45:R;g.lineTo(Math.cos(a)*r,Math.sin(a)*r)}g.closePath();g.fill();g.strokeStyle='#fff3c0';g.lineWidth=1.5;g.stroke();g.restore()}
+
+/* ---------- animation state ---------- */
+let ST,raf=null;
+function newState(){return{wave:0,ambient:0,starP:0,orbs:[],hung:[],trail:[],sparks:[],t0:performance.now(),photoHung:false}}
+function frame(now){
+  const t=(now-ST.t0)/1000;
+  cx.clearRect(0,0,W,H);
+  /* ambient warm glow */
+  if(ST.ambient>0){cx.save();cx.globalCompositeOperation='lighter';cx.globalAlpha=.55*ST.ambient;cx.drawImage(SPR.warm,cxm-th*.7,ftop-th*.05,th*1.4,th*1.15);cx.restore()}
+  /* tree body with dim -> bright */
+  cx.drawImage(tc,0,0,W,H);
+  cx.save();cx.globalCompositeOperation='source-atop';cx.fillStyle='rgba(2,6,14,'+(.55*(1-ST.wave))+')';cx.fillRect(0,0,W,H);cx.restore();
+  /* hung ornaments (message + photo) */
+  ST.hung.forEach(o=>{
+    if(o.photo&&photoImg){drawPhotoOrn(cx,o.x,o.y,th*.07)}else bauble(cx,o.x,o.y,th*.032,o.c);
+    cx.save();cx.globalCompositeOperation='lighter';const pulse=.75+.25*Math.sin(t*2+o.x);cx.globalAlpha=.8*pulse;const s=th*(o.photo?.2:.15);cx.drawImage(SPR.gold,o.x-s/2,o.y-s/2,s,s);cx.restore()});
+  /* lights */
+  cx.save();cx.globalCompositeOperation='lighter';
+  LIGHTS.forEach((l,i)=>{const on=Math.min(1,Math.max(0,(ST.wave*1.25-l.u)*6));if(on<=0)return;const tw=.62+.38*Math.sin(t*2.4+l.ph);const s=th*.05*(.7+.3*tw);cx.globalAlpha=on*tw;cx.drawImage(SPR[l.c],l.x-s/2,l.y-s/2,s,s)});
+  cx.restore();
+  if(ST.starP>0)drawStar(cx,cxm,ftop-th*.012,th*.05*ST.starP,ST.starP);
+  /* orbs in flight */
+  ST.orbs=ST.orbs.filter(o=>{
+    let p=(now-o.s)/o.d;if(p>=1){ST.hung.push({x:o.x1,y:o.y1,c:o.c,photo:o.photo});chime(o.n);burst(o.x1,o.y1,24);o.done&&o.done();return false}
+    p=p<0?0:p;const e=p*p*(3-2*p);const x=o.x0+(o.x1-o.x0)*e,y=o.y0+(o.y1-o.y0)*e-Math.sin(p*Math.PI)*th*.12;
+    ST.trail.push({x,y,l:1,c:o.c});cx.save();cx.globalCompositeOperation='lighter';const s=th*.1;cx.drawImage(SPR.gold,x-s/2,y-s/2,s,s);cx.restore();return true});
+  ST.trail=ST.trail.filter(q=>{q.l-=.04;if(q.l<=0)return false;cx.save();cx.globalCompositeOperation='lighter';cx.globalAlpha=q.l*.7;const s=th*.03*q.l;cx.drawImage(SPR.gold,q.x-s/2,q.y-s/2,s,s);cx.restore();return true});
+  /* sparks */
+  ST.sparks=ST.sparks.filter(p=>{p.l-=1;if(p.l<=0)return false;p.x+=p.vx;p.y+=p.vy;p.vy+=.04;p.vx*=.99;cx.save();cx.globalCompositeOperation='lighter';cx.globalAlpha=Math.min(1,p.l/30);cx.fillStyle=p.c;cx.fillRect(p.x,p.y,2.4,2.4);cx.restore();return true});
+  raf=requestAnimationFrame(frame);
+}
+function drawPhotoOrn(g,x,y,r){g.save();g.fillStyle='#d9b34a';g.fillRect(x-r*.12,y-r*1.12,r*.24,r*.22);g.strokeStyle='rgba(255,255,255,.35)';g.beginPath();g.moveTo(x,y-r*1.12);g.lineTo(x,y-r*1.6);g.stroke();
+  g.beginPath();g.arc(x,y,r,0,7);g.fillStyle='#fff';g.fill();g.save();g.beginPath();g.arc(x,y,r*.88,0,7);g.clip();
+  const iw=photoImg.width,ih=photoImg.height,s=Math.max(r*1.76/iw,r*1.76/ih);g.drawImage(photoImg,x-iw*s/2,y-ih*s/2,iw*s,ih*s);g.restore();
+  g.strokeStyle='#e0b94d';g.lineWidth=3;g.beginPath();g.arc(x,y,r*.95,0,7);g.stroke();g.restore()}
+function burst(x,y,n=40){const c=['#ffd24d','#ff7a66','#8fd3ff','#ffffff','#ffe3a1'];for(let i=0;i<n;i++){const a=Math.PI*2*i/n,s=1+Math.random()*2.6;ST.sparks.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:40+Math.random()*30,c:c[i%5]})}}
+function tween(k,to,ms){return new Promise(r=>{const from=ST[k],s=performance.now();(function step(n){if(!ST)return r();const p=Math.min(1,(n-s)/ms);ST[k]=from+(to-from)*p;p<1?requestAnimationFrame(step):r()})(s)})}
+
+/* ---------- story director ---------- */
+let runId=0,skipFn=null;
+function wait(ms,tok){return new Promise(r=>{const id=setTimeout(done,ms);function done(){clearTimeout(id);skipFn=null;r()}skipFn=done})}
+const alive=tok=>tok===runId;
+function put(id,txt){const e=$(id);e.classList.remove('in');setTimeout(()=>{e.textContent=txt;e.classList.add('in')},60)}
+function clearTx(){['eb','mn','sg'].forEach(i=>$(i).classList.remove('in'))}
+function fit(txt){$('mn').style.fontSize=txt.length>70?'clamp(18px,4.4vw,26px)':''}
+async function run(D){
+  const tok=++runId;
+  $('act').innerHTML='';clearTx();$('tapnote').style.opacity=0;
+  await wait(300);if(!alive(tok))return;
+  put('eb','A little Christmas, made for you');fit('x');put('mn','Right now, '+D.to+', someone is thinking of you.');
+  $('act').innerHTML='<button class="go" id="begin">Open</button>';
+  await new Promise(r=>{$('begin').onclick=e=>{e.stopPropagation();r()}});if(!alive(tok))return;
+  actx();$('act').innerHTML='';$('tapnote').style.opacity=1;clearTx();
+  await wait(700);if(!alive(tok))return;
+  put('eb','Made with love by '+D.from);put('mn','Every light on this tree is a reason you matter.');
+  [0,1,2,3,4,5].forEach(i=>setTimeout(()=>chime(i),i*420));
+  tween('wave',1,3600);tween('ambient',1,3600);
+  await wait(4600);if(!alive(tok))return;
+  const pre=['Thank you for','I\'ll never forget','My wish for you is'];
+  for(let i=0;i<3;i++){
+    clearTx();await wait(900);if(!alive(tok))return;
+    put('eb',pre[i]);const line=D.l[i];fit(line);put('mn',line.charAt(0).toUpperCase()+line.slice(1));
+    await wait(2800+line.length*55);if(!alive(tok))return;
+    const r=$('mn').getBoundingClientRect();const tg=TARGETS[i];
+    await new Promise(res=>{ST.orbs.push({x0:r.left+r.width/2,y0:r.top+r.height/2,x1:tg.x,y1:tg.y,s:performance.now(),d:1500,c:['#c4161c','#d9a21b','#2e6bd1'][i],n:i+2,done:res});clearTx()});
+    if(!alive(tok))return;
+  }
+  if(D.photo){
+    await wait(700);if(!alive(tok))return;
+    put('eb','And one more thing');fit('x');put('mn',D.cap||'Us, always.');
+    await wait(3000);if(!alive(tok))return;
+    const r=$('mn').getBoundingClientRect();const tg=TARGETS.photo;
+    await new Promise(res=>{ST.orbs.push({x0:r.left+r.width/2,y0:r.top+r.height/2,x1:tg.x,y1:tg.y,s:performance.now(),d:1700,c:'#ffd24d',photo:true,n:5,done:res});clearTx()});
+    if(!alive(tok))return;
+  }
+  await wait(900);if(!alive(tok))return;
+  tween('starP',1,1800);chime(6);burst(cxm,ftop,60);
+  await wait(900);if(!alive(tok))return;
+  let k=0;const fw=setInterval(()=>{if(!alive(tok)||!ST){clearInterval(fw);return}burst(W*(.12+Math.random()*.76),H*(.08+Math.random()*.28),44);chime(k++)},900);
+  setTimeout(()=>clearInterval(fw),4500);
+  await wait(3200);if(!alive(tok))return;
+  clearTx();$('tapnote').style.opacity=0;
+  await wait(500);if(!alive(tok))return;
+  $('tree').classList.add('dim');
+  try{await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))])}catch(e){}
+  $('bname').textContent='Merry Christmas, '+D.to+'.';$('bsig').textContent='With love, '+D.from;
+  $('book').classList.add('on');
+  await wait(1500);if(!alive(tok))return;
+  $('tapnote').textContent='Tap to reveal the full letter';$('tapnote').style.opacity=.45;
+  await typeWish(D.wish||('Thank you for '+D.l[0]+'. I will never forget '+D.l[1]+'. My wish for you is '+D.l[2]+'. Merry Christmas.'),tok);if(!alive(tok))return;
+  $('tapnote').style.opacity=0;$('bsig').classList.add('in');
+  await wait(900);if(!alive(tok))return;
+  $('bctr').classList.add('in');
+  $('rp').onclick=e=>{e.stopPropagation();begin(D)};$('own').onclick=e=>{e.stopPropagation();if(VIEW){location.href='/';return}$('close').click();scrollTo({top:0,behavior:'smooth'})};
+}
+function typeWish(txt,tok){return new Promise(r=>{const el=$('wishTxt'),box=el.parentElement;el.textContent='';
+  const d=document.createElement('span'),h=document.createElement('span');h.style.visibility='hidden';d.className='cursor';el.append(d,h);let i=0;
+  function fin(){clearInterval(id);d.textContent=txt;h.textContent='';d.classList.remove('cursor');skipFn=null;r()}
+  d.textContent='';h.textContent=txt;
+  const id=setInterval(()=>{if(!alive(tok)){clearInterval(id);return r()}i++;d.textContent=txt.slice(0,i);h.textContent=txt.slice(i);if(i>=txt.length)fin()},34);skipFn=fin})}
+function resetBook(){$('book').classList.remove('on');$('tree').classList.remove('dim');$('bctr').classList.remove('in');$('bsig').classList.remove('in');$('wishTxt').textContent='';$('tapnote').textContent='Tap anywhere to skip ahead'}
+function begin(D){$('mn').style.fontFamily='';runId++;resetBook();ST=newState();$('mn').style.fontSize='';run(D)}
+function data(){const _l=[$('l1').value.trim()||'everything you do',$('l2').value.trim()||'the moments we shared',$('l3').value.trim()||'a beautiful year ahead'];return{to:$('to').value.trim()||'Someone special',from:$('from').value.trim()||'Someone who loves you',l:[$('l1').value.trim()||'everything you do',$('l2').value.trim()||'the moments we shared',$('l3').value.trim()||'a beautiful year ahead'],wish:$('wish').value.trim(),photo:!!photoURL,cap:$('cap').value.trim()}}
+function open_(D){
+  document.body.classList.add('playing');$('story').classList.add('on');
+  buildTree();photoImg=null;
+  const go=()=>{ST=newState();if(raf)cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);run(D)};
+  if(photoURL){const im=new Image();im.onload=()=>{photoImg=im;go()};im.src=photoURL}else go();
+}
+let saved=null;
+$('play').onclick=()=>{actx();open_(data())};
+$('demo').onclick=()=>{actx();saved={to:$('to').value,from:$('from').value,l1:$('l1').value,l2:$('l2').value,l3:$('l3').value,wish:$('wish').value,cap:$('cap').value,photo:photoURL};
+  $('to').value='Amara';$('from').value='Tunde';const s=SETS.partner[0];$('l1').value=s[0];$('l2').value=s[1];$('l3').value=s[2];$('wish').value=s[3];$('cap').value='';photoURL='';open_(data())};
+$('close').onclick=e=>{if(e)e.stopPropagation();runId++;if(saved){['to','from','l1','l2','l3','wish','cap'].forEach(k=>$(k).value=saved[k]);photoURL=saved.photo;saved=null}
+  cancelAnimationFrame(raf);raf=null;ST=null;document.body.classList.remove('playing');$('story').classList.remove('on');musicOn=false;clearTimeout(mt);$('mus').textContent='🔇 Music';$('act').innerHTML='';clearTx();resetBook()};
+$('story').addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;if(skipFn)skipFn()});
+addEventListener('resize',()=>{if(ST){buildTree();}});
+const VIEW=/^\/c\/[a-z0-9]{10}$/.test(location.pathname),DONE=/^\/done\/[a-z0-9]{10}$/.test(location.pathname),PID=location.pathname.split('/')[2]||'';
+function payMsg(t){$('payMsg').textContent=t}
+$('get').onclick=async()=>{
+  const v=k=>$(k).value.trim();
+  if(!v('to')||!v('from')||!v('l1')||!v('l2')||!v('l3')){payMsg('Please fill in both names and all three sentences first.');return}
+  const b=$('get');b.disabled=true;const old=b.textContent;b.textContent='Starting payment…';payMsg('');
+  try{
+    const r=await fetch('/api/cards',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({to:v('to'),from:v('from'),l:[v('l1'),v('l2'),v('l3')],wish:v('wish'),cap:v('cap'),photo:photoURL,theme:document.body.dataset.th})});
+    const j=await r.json();
+    if(!r.ok||!j.checkout_url)throw new Error(j.error||'failed');
+    location.href=j.checkout_url;
+  }catch(e){b.disabled=false;b.textContent=old;payMsg(e.message&&e.message!=='failed'&&!/fetch|JSON|Unexpected/i.test(e.message)?e.message:'Payment is only available on the live site.')}
+};
+function gate(html){$('gbox').innerHTML=html;$('gate').classList.add('on')}
+async function loadCard(){const r=await fetch('/api/card?id='+PID);if(r.status===404)return{status:'missing'};return r.json()}
+if(VIEW){
+  document.body.classList.add('viewer');
+  gate('<div class="spin"></div><p>Opening your card…</p>');
+  loadCard().then(j=>{
+    if(j.status==='paid'){
+      const c=j.card;document.body.dataset.th=c.theme||'ember';photoURL=c.photo||'';$('gate').classList.remove('on');
+      $('close').style.display='none';open_({to:c.to,from:c.from,l:c.l,wish:c.wish,cap:c.cap,photo:!!c.photo});
+    }else if(j.status==='pending')gate('<h2>Almost ready</h2><p>This card is waiting for payment to be confirmed. Please check back in a moment.</p><a class="gbtn" href="">Refresh</a>');
+    else gate('<h2>Card not found</h2><p>This link doesn\'t look right. Ask the sender to share it again.</p><a class="gbtn" href="/">Make your own</a>');
+  }).catch(()=>gate('<h2>Something went wrong</h2><p>Please check your connection and try again.</p><a class="gbtn" href="">Try again</a>'));
+}
+if(DONE){
+  document.body.classList.add('viewer');
+  const link=location.origin+'/c/'+PID;let tries=0;
+  gate('<div class="spin"></div><h2>Confirming payment…</h2><p>This usually takes a few seconds.</p>');
+  const poll=async()=>{
+    let j;try{j=await loadCard()}catch(e){j={status:'pending'}}
+    if(j.status==='paid'){
+      gate('<div style="font-size:44px">🎁</div><h2>Your card is ready</h2><p>Send this link to the person you made it for.</p><div class="linkbox" id="lk"></div><button class="gbtn" id="cp">Copy link</button><a class="gbtn wa" id="wlk" target="_blank" rel="noopener">Share on WhatsApp</a><button class="gbtn g2" id="pv">Preview it first</button>');
+      $('lk').textContent=link;$('wlk').href='https://wa.me/?text='+encodeURIComponent('I made you something for Christmas 🎄 '+link);
+      $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(link);$('cp').textContent='Copied ✓'}catch(e){$('cp').textContent='Press and hold the link above to copy'}};
+      $('pv').onclick=()=>{location.href=link};
+    }else if(j.status==='missing')gate('<h2>Order not found</h2><p>We could not find this order.</p><a class="gbtn" href="/">Go back</a>');
+    else if(++tries<45)setTimeout(poll,2000);
+    else gate('<h2>Still confirming</h2><p>Your payment has not been confirmed yet. If you were charged, your card will be ready shortly. Keep this page address and refresh in a few minutes.</p><a class="gbtn" href="">Refresh</a>');
+  };poll();
+}
+if(!VIEW&&!DONE){fill();$('to').value='Amara';$('from').value='Tunde';}
+</script>
+</body>
+</html>

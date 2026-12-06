@@ -38,3 +38,4 @@ Only after the test works: create a LIVE key (`sk_live_`), put it in `BACHS_API_
 
 ## Local testing (no real payments)
 `npm install` then `npm run dev` and open http://localhost:3000. This uses a pretend payment.
+

@@ -59,6 +59,14 @@ button{font:inherit;cursor:pointer}
 .glass label.lr{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .sgb{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:99px;padding:4px 11px;font-size:12px;font-weight:500;white-space:nowrap}
 .pf{display:flex;align-items:baseline;gap:8px;font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-style:italic;color:var(--acc);font-size:17px;margin:20px 0 6px}
+.foot{margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);font-size:13px;line-height:1.55;color:rgba(255,255,255,.78)}
+.foot h3{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:0 0 8px;font-family:Inter,system-ui,sans-serif}
+.foot ol{margin:0 0 12px;padding-left:20px}
+.foot p{margin:8px 0}
+.foot details{margin:6px 0;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:9px 12px}
+.foot summary{cursor:pointer;font-weight:600;color:#fff}
+.foot a{color:var(--acc)}
+.foot .fc{text-align:center;margin-top:16px}
 #pay{display:none;margin-top:18px;padding:16px}
 #pay.on{display:block}
 #pay code{background:rgba(0,0,0,.35);padding:2px 7px;border-radius:6px}
@@ -176,6 +184,15 @@ body.viewer #maker,body.viewer .lights{display:none}
 
     <p id="payMsg" class="sm" style="text-align:center;margin:12px 0 0;min-height:18px"></p>
   </section>
+  <footer class="foot">
+    <h3>How it works</h3>
+    <ol><li>Write a short message for someone you love.</li><li>Get your card for ₦1,000.</li><li>Send them the link.</li></ol>
+    <p>Christmas Wish Maker lets you send someone you love a Christmas card they can open on their phone. One card costs ₦1,000.</p>
+    <details><summary>Refunds</summary><p>Your link is delivered as soon as payment goes through. If it does not arrive, or the card does not open properly, email us within 7 days and we will fix it or refund you in full.</p></details>
+    <details><summary>Terms</summary><p>Cards are digital and delivered instantly. You are responsible for what you write, so please do not use the service to harass, threaten or impersonate anyone. We may remove cards that break this rule.</p></details>
+    <details><summary>Privacy</summary><p>We store what you write only so the person with your link can see it. Payments are handled by Bachs, and we never see your card details. Email us any time to have a card deleted.</p></details>
+    <p class="fc">Questions? <a href="mailto:bankoleakanfe47@gmail.com">bankoleakanfe47@gmail.com</a></p>
+  </footer>
 </main>
 
 <div id="gate"><div class="gbox" id="gbox"></div></div>

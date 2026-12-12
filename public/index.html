@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Caveat:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--sky1:#070b1f;--sky2:#14245a;--acc:#f3c969;--ink:#fff}
-body[data-th=ember]{--sky1:#150408;--sky2:#6e1117;--acc:#ffd28a}
+body[data-th=ember]{--sky1:#3a0509;--sky2:#c8161d;--acc:#ffd98a}
 body[data-th=naija]{--sky1:#04190b;--sky2:#6e1215;--acc:#ffd24d}
 body[data-th=forest]{--sky1:#03110a;--sky2:#0d4027;--acc:#f6e08a}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -109,8 +109,9 @@ button{font:inherit;cursor:pointer}
 .bow{position:absolute;left:50%;top:-30px;width:96px;height:64px;transform:translateX(-50%);z-index:3;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
 .sidegift{position:absolute;right:-24px;bottom:-52px;width:84px;z-index:3;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5));transform:rotate(6deg)}
 .sidegift2{position:absolute;left:-20px;bottom:-40px;width:58px;z-index:3;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5));transform:rotate(-8deg)}
-#bctr{display:flex;gap:10px;justify-content:center;margin-top:70px;opacity:0;transition:opacity 1s}
+#bctr{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:40px;opacity:0;transition:opacity 1s}
 #bctr.in{opacity:1}
+#bctr #own{order:-1;flex:1 1 100%;background:var(--acc);color:#2a1a05;border-color:transparent;font-weight:700}
 #bctr button{padding:10px 18px;border-radius:99px;border:1px solid rgba(255,255,255,.45);background:rgba(0,0,0,.4);color:#fff;font-size:14px}
 #gate{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:22px;background:linear-gradient(180deg,var(--sky1),var(--sky2))}
 #gate.on{display:flex}
@@ -173,7 +174,7 @@ body.viewer #maker,body.viewer .lights{display:none}
 
     <label>Mood</label>
     <div class="row" id="themes">
-      <button class="sw" aria-label="Ember" aria-pressed="true" data-t="ember" style="background:linear-gradient(135deg,#6e1117,#150408)"></button>
+      <button class="sw" aria-label="Ember" aria-pressed="true" data-t="ember" style="background:linear-gradient(135deg,#c8161d,#3a0509)"></button>
       <button class="sw" aria-label="Naija Christmas" aria-pressed="false" data-t="naija" style="background:linear-gradient(135deg,#0b3a1a,#6e1215)"></button>
       <button class="sw" aria-label="Forest" aria-pressed="false" data-t="forest" style="background:linear-gradient(135deg,#0d4027,#03110a)"></button>
       <button class="sw" aria-label="Midnight" aria-pressed="false" data-t="night" style="background:linear-gradient(135deg,#14245a,#070b1f)"></button>
@@ -201,7 +202,7 @@ body.viewer #maker,body.viewer .lights{display:none}
   <button class="x mus" id="mus">🔇 Music</button>
   <canvas id="tree"></canvas>
   <div id="tx"><div class="eb fade" id="eb"></div><div class="mn fade" id="mn"></div><div class="sg fade" id="sg"></div><div id="act"></div></div>
-  <div id="book"><div class="frame"><svg class="bow" viewBox="0 0 120 80"><defs><linearGradient id="bg" x1="0" x2="1"><stop offset="0" stop-color="#e8c460"/><stop offset=".5" stop-color="#fff0b8"/><stop offset="1" stop-color="#c9962b"/></linearGradient></defs><path d="M60 42 C30 -6 -6 14 14 40 C28 56 48 48 60 42 Z" fill="url(#bg)" stroke="#a87a1c" stroke-width="1.5"/><path d="M60 42 C90 -6 126 14 106 40 C92 56 72 48 60 42 Z" fill="url(#bg)" stroke="#a87a1c" stroke-width="1.5"/><path d="M54 48 L36 76 L50 70 L58 78 L62 52 Z" fill="#e8c460" stroke="#a87a1c" stroke-width="1.2"/><path d="M66 48 L84 76 L70 70 L62 78 L58 52 Z" fill="#d9a21b" stroke="#a87a1c" stroke-width="1.2"/><ellipse cx="60" cy="44" rx="10" ry="9" fill="#d9a21b" stroke="#a87a1c" stroke-width="1.5"/></svg><div class="paper"><div class="dr" id="bname"></div><div class="rule"></div><p id="wishTxt"></p><div class="sg2" id="bsig"></div></div><svg class="sidegift" viewBox="0 0 100 100"><defs><linearGradient id="gs" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".25"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient></defs><rect x="10" y="42" width="80" height="50" rx="3" fill="#1f6f45"/><rect x="10" y="42" width="80" height="50" rx="3" fill="url(#gs)"/><rect x="44" y="42" width="12" height="50" fill="#f0d98c"/><rect x="6" y="30" width="88" height="18" rx="3" fill="#25804f"/><rect x="44" y="30" width="12" height="18" fill="#f0d98c"/><path d="M50 30 C30 4 10 14 28 28 Z M50 30 C70 4 90 14 72 28 Z" fill="#f0d98c" stroke="#c9962b" stroke-width="1.5"/><circle cx="50" cy="30" r="5" fill="#d9a21b"/></svg><svg class="sidegift2" viewBox="0 0 100 100"><rect x="10" y="42" width="80" height="50" rx="3" fill="#b3201f"/><rect x="44" y="42" width="12" height="50" fill="#f0d98c"/><rect x="6" y="30" width="88" height="18" rx="3" fill="#c9281f"/><rect x="44" y="30" width="12" height="18" fill="#f0d98c"/><path d="M50 30 C30 4 10 14 28 28 Z M50 30 C70 4 90 14 72 28 Z" fill="#f0d98c" stroke="#c9962b" stroke-width="1.5"/><circle cx="50" cy="30" r="5" fill="#d9a21b"/></svg></div><div id="bctr"><button id="rp">↺ Watch again</button><button id="own">Make your own</button></div></div>
+  <div id="book"><div class="frame"><svg class="bow" viewBox="0 0 120 80"><defs><linearGradient id="bg" x1="0" x2="1"><stop offset="0" stop-color="#e8c460"/><stop offset=".5" stop-color="#fff0b8"/><stop offset="1" stop-color="#c9962b"/></linearGradient></defs><path d="M60 42 C30 -6 -6 14 14 40 C28 56 48 48 60 42 Z" fill="url(#bg)" stroke="#a87a1c" stroke-width="1.5"/><path d="M60 42 C90 -6 126 14 106 40 C92 56 72 48 60 42 Z" fill="url(#bg)" stroke="#a87a1c" stroke-width="1.5"/><path d="M54 48 L36 76 L50 70 L58 78 L62 52 Z" fill="#e8c460" stroke="#a87a1c" stroke-width="1.2"/><path d="M66 48 L84 76 L70 70 L62 78 L58 52 Z" fill="#d9a21b" stroke="#a87a1c" stroke-width="1.2"/><ellipse cx="60" cy="44" rx="10" ry="9" fill="#d9a21b" stroke="#a87a1c" stroke-width="1.5"/></svg><div class="paper"><div class="dr" id="bname"></div><div class="rule"></div><p id="wishTxt"></p><div class="sg2" id="bsig"></div></div><svg class="sidegift" viewBox="0 0 100 100"><defs><linearGradient id="gs" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".25"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient></defs><rect x="10" y="42" width="80" height="50" rx="3" fill="#1f6f45"/><rect x="10" y="42" width="80" height="50" rx="3" fill="url(#gs)"/><rect x="44" y="42" width="12" height="50" fill="#f0d98c"/><rect x="6" y="30" width="88" height="18" rx="3" fill="#25804f"/><rect x="44" y="30" width="12" height="18" fill="#f0d98c"/><path d="M50 30 C30 4 10 14 28 28 Z M50 30 C70 4 90 14 72 28 Z" fill="#f0d98c" stroke="#c9962b" stroke-width="1.5"/><circle cx="50" cy="30" r="5" fill="#d9a21b"/></svg><svg class="sidegift2" viewBox="0 0 100 100"><rect x="10" y="42" width="80" height="50" rx="3" fill="#b3201f"/><rect x="44" y="42" width="12" height="50" fill="#f0d98c"/><rect x="6" y="30" width="88" height="18" rx="3" fill="#c9281f"/><rect x="44" y="30" width="12" height="18" fill="#f0d98c"/><path d="M50 30 C30 4 10 14 28 28 Z M50 30 C70 4 90 14 72 28 Z" fill="#f0d98c" stroke="#c9962b" stroke-width="1.5"/><circle cx="50" cy="30" r="5" fill="#d9a21b"/></svg></div><div id="bctr"><button id="rp">↺ Watch again</button><button id="own">Make one for someone special 💌</button></div></div>
   <div class="tapnote" id="tapnote">Tap anywhere to skip ahead</div>
 </div>
 
@@ -455,7 +456,7 @@ function tween(k,to,ms){return new Promise(r=>{const from=ST[k],s=performance.no
 let runId=0,skipFn=null;
 function wait(ms,tok){return new Promise(r=>{const id=setTimeout(done,ms);function done(){clearTimeout(id);skipFn=null;r()}skipFn=done})}
 const alive=tok=>tok===runId;
-function put(id,txt){const e=$(id);e.classList.remove('in');setTimeout(()=>{e.textContent=txt;e.classList.add('in')},60)}
+function put(id,txt){const e=$(id);e.classList.remove('in');setTimeout(()=>{e.textContent=txt;e.classList.add('in')},id==='mn'?1100:60)}
 function clearTx(){['eb','mn','sg'].forEach(i=>$(i).classList.remove('in'))}
 function fit(txt){$('mn').style.fontSize=txt.length>70?'clamp(23px,6vw,32px)':''}
 async function run(D){
@@ -481,7 +482,7 @@ async function run(D){
   for(let i=0;i<3;i++){
     clearTx();await wait(900);if(!alive(tok))return;
     put('eb',pre[i]);const line=D.l[i];fit(line);put('mn',line.charAt(0).toUpperCase()+line.slice(1));
-    await wait(2800+line.length*55);if(!alive(tok))return;
+    await wait(3700+line.length*55);if(!alive(tok))return;
     const r=$('mn').getBoundingClientRect();const tg=TARGETS[i];
     await new Promise(res=>{ST.orbs.push({x0:r.left+r.width/2,y0:r.top+r.height/2,x1:tg.x,y1:tg.y,s:performance.now(),d:1500,c:['#c4161c','#d9a21b','#2e6bd1'][i],n:i+2,done:res});clearTx()});
     if(!alive(tok))return;
@@ -489,7 +490,7 @@ async function run(D){
   if(D.photo){
     await wait(700);if(!alive(tok))return;
     put('eb','And one more thing');fit('x');put('mn',D.cap||'Us, always.');
-    await wait(3000);if(!alive(tok))return;
+    await wait(4000);if(!alive(tok))return;
     const r=$('mn').getBoundingClientRect();const tg=TARGETS.photo;
     await new Promise(res=>{ST.orbs.push({x0:r.left+r.width/2,y0:r.top+r.height/2,x1:tg.x,y1:tg.y,s:performance.now(),d:1700,c:'#ffd24d',photo:true,n:5,done:res});clearTx()});
     if(!alive(tok))return;
@@ -512,7 +513,7 @@ async function run(D){
   $('tapnote').style.opacity=0;$('bsig').classList.add('in');
   await wait(900);if(!alive(tok))return;
   $('bctr').classList.add('in');
-  $('rp').onclick=e=>{e.stopPropagation();begin(D)};$('own').onclick=e=>{e.stopPropagation();if(VIEW){location.href='/';return}$('close').click();scrollTo({top:0,behavior:'smooth'})};
+  $('rp').onclick=e=>{e.stopPropagation();begin(D)};$('own').onclick=e=>{e.stopPropagation();if(VIEW){location.href='/?to='+encodeURIComponent(D.from)+'&from='+encodeURIComponent(D.to);return}$('close').click();scrollTo({top:0,behavior:'smooth'})};
 }
 function typeWish(txt,tok){return new Promise(r=>{const el=$('wishTxt'),box=el.parentElement;el.textContent='';
   const d=document.createElement('span'),h=document.createElement('span');h.style.visibility='hidden';d.className='cursor';el.append(d,h);let i=0;
@@ -578,7 +579,9 @@ if(DONE){
     else gate('<h2>Still confirming</h2><p>Your payment has not been confirmed yet. If you were charged, your card will be ready shortly. Keep this page address and refresh in a few minutes.</p><a class="gbtn" href="">Refresh</a>');
   };poll();
 }
-if(!VIEW&&!DONE){fill();$('to').value='Amara';$('from').value='Tunde';}
+if(!VIEW&&!DONE){fill();$('to').value='Amara';$('from').value='Tunde';
+  const q=new URLSearchParams(location.search),qt=(q.get('to')||'').slice(0,28),qf=(q.get('from')||'').slice(0,28);
+  if(qt){$('to').value=qt;$('from').value=qf;scrollTo({top:0})}}
 </script>
 </body>
 </html>

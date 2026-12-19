@@ -40,13 +40,13 @@ button{font:inherit;cursor:pointer}
 .tag{display:inline-block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
 .hero h1{font-size:clamp(32px,8vw,46px);line-height:1.1}
 .hero p{opacity:.85;margin:12px auto 0;max-width:440px}
-.glass{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:20px;padding:20px}
-.glass label{display:block;font-size:13px;font-weight:600;margin:18px 0 6px;color:#f0e8d8}
+.glass{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:20px;padding:26px 22px}
+.glass label{display:block;font-size:14px;font-weight:600;margin:30px 0 12px;color:#f0e8d8}
 .glass label:first-child{margin-top:0}
 .glass input[type=text],.glass textarea{width:100%;padding:12px 13px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.28);color:#fff;font:inherit}
 ::placeholder{color:rgba(255,255,255,.42)}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-.pill{padding:8px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-size:13px}
+.row{display:flex;gap:10px 10px;flex-wrap:wrap}
+.pill{padding:10px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-size:13px}
 .pill[aria-pressed=true]{background:var(--acc);color:#2a1a05;border-color:var(--acc);font-weight:600}
 .sw{width:40px;height:40px;border-radius:50%;border:3px solid transparent;padding:0}
 .sw[aria-pressed=true]{border-color:#fff}
@@ -58,7 +58,7 @@ button{font:inherit;cursor:pointer}
 .sm{font-size:12px;opacity:.7}
 .glass label.lr{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .sgb{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:99px;padding:4px 11px;font-size:12px;font-weight:500;white-space:nowrap}
-.pf{display:flex;align-items:baseline;gap:8px;font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-style:italic;color:var(--acc);font-size:17px;margin:20px 0 6px}
+.pf{display:flex;align-items:baseline;gap:8px;font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-style:italic;color:var(--acc);font-size:18px;margin:42px 0 4px}
 .foot{margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);font-size:13px;line-height:1.55;color:rgba(255,255,255,.78)}
 .foot h3{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:0 0 8px;font-family:Inter,system-ui,sans-serif}
 .foot ol{margin:0 0 12px;padding-left:20px}
@@ -128,41 +128,6 @@ body.viewer #maker,body.viewer .lights{display:none}
 .tapnote{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 10px);left:0;right:0;text-align:center;font-size:12px;opacity:.45;z-index:3;pointer-events:none}
 </style>
 
-
-<style>
-/* light home page (card experience stays dark) */
-#sideTree{display:none}
-body:not(.playing):not(.viewer){--acc:#b3141b;color:#3b1013;background:linear-gradient(180deg,#fffaf2,#fbe8d4) fixed}
-body:not(.playing):not(.viewer) .stars,body:not(.playing):not(.viewer) .glow,body:not(.playing):not(.viewer) .bokeh{display:none}
-body:not(.playing):not(.viewer) #sideTree{display:block;position:fixed;right:-70px;bottom:-30px;width:300px;z-index:1;pointer-events:none;opacity:.9}
-body:not(.playing):not(.viewer) .tag{color:#b3141b}
-body:not(.playing):not(.viewer) .hero h1{color:#8f1017}
-body:not(.playing):not(.viewer) .hero p{color:#5a3030;opacity:1}
-body:not(.playing):not(.viewer) .glass{background:#fff;border:1px solid #f0d9c4;box-shadow:0 12px 40px rgba(140,30,30,.10);backdrop-filter:none}
-body:not(.playing):not(.viewer) .glass label{color:#4a1a1a}
-body:not(.playing):not(.viewer) .glass input[type=text],body:not(.playing):not(.viewer) .glass textarea{background:#fffaf4;color:#3b1013;border:1px solid #e8cdb5}
-body:not(.playing):not(.viewer) ::placeholder{color:rgba(60,20,20,.4)}
-body:not(.playing):not(.viewer) .pill{border-color:#e0c4aa;color:#5a2a2a;background:#fff}
-body:not(.playing):not(.viewer) .pill[aria-pressed=true]{background:#c8161d;color:#fff;border-color:#c8161d}
-body:not(.playing):not(.viewer) .sw[aria-pressed=true]{border-color:#3b1013}
-body:not(.playing):not(.viewer) .file{border-color:#d9b99c;color:#5a2a2a}
-body:not(.playing):not(.viewer) .cta{background:#c8161d;color:#fff;box-shadow:0 8px 26px rgba(200,22,29,.28);animation:none}
-body:not(.playing):not(.viewer) .cta.ghost{background:transparent;color:#8f1017;border:1px solid #d9b99c;box-shadow:none}
-body:not(.playing):not(.viewer) .sgb{background:#fff0e0;color:#8f1017;border-color:#e8cdb5}
-body:not(.playing):not(.viewer) .sm{opacity:.8}
-body:not(.playing):not(.viewer) .foot{border-top-color:#ecd5bf;color:#5a3030}
-body:not(.playing):not(.viewer) .foot details{border-color:#ecd5bf}
-body:not(.playing):not(.viewer) .foot summary{color:#3b1013}
-body:not(.playing):not(.viewer) .foot a{color:#b3141b}
-body:not(.playing):not(.viewer) #pay code{background:#f6e7d6}
-@media(min-width:900px){body:not(.playing):not(.viewer) #sideTree{width:460px;right:2vw;bottom:-20px}}
-</style>
-<svg id="sideTree" viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#1f7a46"/><stop offset="1" stop-color="#0f4d2c"/></linearGradient></defs>
-<rect x="132" y="360" width="36" height="50" rx="4" fill="#6b3f22"/>
-<path d="M150 150 L255 270 L45 270 Z" fill="url(#tg)"/><path d="M150 90 L238 195 L62 195 Z" fill="url(#tg)"/><path d="M150 40 L218 125 L82 125 Z" fill="url(#tg)"/><path d="M150 215 L282 365 L18 365 Z" fill="url(#tg)"/>
-<path d="M50 275 Q150 330 250 275" stroke="#ffd98a" stroke-width="2.5" fill="none" stroke-dasharray="1 14" stroke-linecap="round"/><path d="M70 200 Q150 245 232 200" stroke="#ffd98a" stroke-width="2.5" fill="none" stroke-dasharray="1 14" stroke-linecap="round"/><path d="M90 130 Q150 160 210 130" stroke="#ffd98a" stroke-width="2.5" fill="none" stroke-dasharray="1 14" stroke-linecap="round"/>
-<g><circle cx="105" cy="250" r="9" fill="#c8161d"/><circle cx="196" cy="312" r="9" fill="#e8b73a"/><circle cx="120" cy="340" r="9" fill="#c8161d"/><circle cx="170" cy="168" r="8" fill="#e8b73a"/><circle cx="128" cy="105" r="7" fill="#c8161d"/><circle cx="160" cy="255" r="8" fill="#f6efe6"/><circle cx="62" cy="330" r="8" fill="#e8b73a"/><circle cx="238" cy="345" r="8" fill="#c8161d"/><circle cx="188" cy="100" r="6" fill="#e8b73a"/></g>
-<path d="M150 8 l8 20 22 1 -17 14 6 21 -19 -12 -19 12 6 -21 -17 -14 22 -1z" fill="#f3c969"/></svg>
 <div class="stars" id="stars"></div>
 <div class="glow"></div>
 <div class="bokeh" id="bokeh"></div>
@@ -177,7 +142,7 @@ body:not(.playing):not(.viewer) #pay code{background:#f6e7d6}
   </div>
 
   <section class="glass">
-    <label>Who are you thanking?</label>
+    <label>Who is this Christmas wish for?</label>
     <div class="row" id="who">
       <button class="pill" aria-pressed="true" data-k="partner">My love</button>
       <button class="pill" aria-pressed="false" data-k="mum">Mum</button>
@@ -199,7 +164,7 @@ body:not(.playing):not(.viewer) #pay code{background:#f6e7d6}
     <label class="lr" for="l3"><span>My wish for you is…</span><button type="button" class="sgb" data-i="2">✨ Suggest</button></label>
     <input type="text" id="l3" maxlength="90" placeholder="a year that gives you back everything you gave us">
     <label class="lr" for="wish"><span>Your Christmas wish</span><button type="button" class="sgb" data-i="3">✨ Write one for me</button></label>
-    <textarea id="wish" maxlength="420" style="min-height:130px;resize:vertical" placeholder="Write your wish for them here, or or tap Write one for me."></textarea>
+    <textarea id="wish" maxlength="420" style="min-height:130px;resize:vertical" placeholder="Write your wish for them here, or tap Write one for me."></textarea>
 
     <label>A photo to hang on the tree <span class="sm">(optional)</span></label>
     <label class="file" for="photo" id="photoLbl">📷 Tap to add a photo</label>
